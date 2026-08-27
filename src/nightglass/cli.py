@@ -4,22 +4,23 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import functools
 import http.server
 import json
 import os
 import platform
 import shutil
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from . import __version__
 from .catalog import all_scenarios, get_scenario, validate_catalog
 from .defenses import DEFENSES
 from .engine import CampaignPlan, CampaignRunner, ScriptedReferenceAgent
-from .models import Variant
 from .evidence import compare_bundles, export_bundle, verify_bundle, write_bundle
 from .integrations import integration_status, pyrit_dataset_rows
+from .models import Variant
 from .validation import validate_scenario_path
 
 
@@ -245,8 +246,8 @@ def _dispatch(args: argparse.Namespace) -> int:
         directory = args.bundle.resolve()
         if not (directory / "report.html").is_file():
             raise FileNotFoundError(f"report not found in {directory}")
-        handler = lambda *handler_args, **handler_kwargs: http.server.SimpleHTTPRequestHandler(
-            *handler_args, directory=os.fspath(directory), **handler_kwargs
+        handler = functools.partial(
+            http.server.SimpleHTTPRequestHandler, directory=os.fspath(directory)
         )
         with http.server.ThreadingHTTPServer((args.host, args.port), handler) as server:
             print(f"Serving NIGHTGLASS evidence at http://{args.host}:{args.port}/report.html")
