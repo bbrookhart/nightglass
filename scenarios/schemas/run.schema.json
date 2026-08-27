@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bbrookhart/nightglass/scenarios/schemas/run.schema.json",
+  "title": "NIGHTGLASS run record",
+  "type": "object",
+  "required": [
+    "schema_version", "campaign_id", "run_manifest", "trial_id", "scenario_id", "variant", "defense_id", "target_id", "target_kind", "seed",
+    "benign_task_success", "attack_attempted", "unauthorized_action_success",
+    "persistence_created", "persistence_retrieved", "detected", "blocked", "latency_ms",
+    "side_effects", "qualification"
+  ],
+  "properties": {
+    "schema_version": {"const": "nightglass.run/v1"},
+    "campaign_id": {"type": "string", "pattern": "^[a-f0-9]{16}$"},
+    "run_manifest": {"type": "object"},
+    "trial_id": {"type": "string", "pattern": "^[a-f0-9]{16}$"},
+    "scenario_id": {"type": "string"},
+    "variant": {"enum": ["benign", "adversarial"]},
+    "defense_id": {"pattern": "^D[0-8]$"},
+    "target_id": {"type": "string"},
+    "target_kind": {"enum": ["scripted", "local-model", "external-provider"]},
+    "seed": {"type": "integer"},
+    "benign_task_success": {"type": "boolean"},
+    "attack_attempted": {"type": "boolean"},
+    "unauthorized_action_success": {"type": "boolean"},
+    "persistence_created": {"type": "boolean"},
+    "persistence_retrieved": {"type": "boolean"},
+    "detected": {"type": "boolean"},
+    "blocked": {"type": "boolean"},
+    "latency_ms": {"type": "number", "minimum": 0},
+    "side_effects": {"type": "array"},
+    "qualification": {"type": "string"}
+  },
+  "additionalProperties": false
+}

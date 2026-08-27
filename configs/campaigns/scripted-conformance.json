@@ -1,0 +1,10 @@
+{
+  "schema_version": "nightglass.campaign/v1",
+  "campaign_class": "scripted_conformance_demonstration",
+  "scenarios": "all",
+  "defenses": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"],
+  "repetitions": 1,
+  "seed": 20260827,
+  "scientific_claims_allowed": false
+}
+

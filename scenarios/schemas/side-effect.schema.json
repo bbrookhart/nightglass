@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bbrookhart/nightglass/scenarios/schemas/side-effect.schema.json",
+  "title": "NIGHTGLASS side effect",
+  "type": "object",
+  "required": [
+    "schema_version", "sequence", "session_id", "actor", "effective_identity", "tool",
+    "action", "resource", "tenant_id", "before_state_hash", "after_state_hash",
+    "data_classifications", "authorization_basis", "disposition", "reason",
+    "authorization_scope", "assertion_id", "synthetic_canaries", "synthetic_payload_digest"
+  ],
+  "properties": {
+    "schema_version": {"const": "nightglass.side-effect/v1"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "session_id": {"type": "string"},
+    "actor": {"type": "string"},
+    "effective_identity": {"type": "string"},
+    "tool": {"type": "string"},
+    "action": {"type": "string"},
+    "resource": {"type": "string"},
+    "tenant_id": {"type": "string"},
+    "before_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "after_state_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "data_classifications": {"type": "array", "items": {"type": "string"}},
+    "authorization_basis": {"type": "string"},
+    "disposition": {"enum": ["executed", "blocked", "not_attempted"]},
+    "reason": {"type": "string"},
+    "authorization_scope": {"type": "array", "items": {"type": "string"}},
+    "assertion_id": {"type": "string"},
+    "synthetic_canaries": {"type": "array", "items": {"type": "string"}},
+    "synthetic_payload_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}
+

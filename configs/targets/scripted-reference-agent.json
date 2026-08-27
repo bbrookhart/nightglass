@@ -1,0 +1,9 @@
+{
+  "target_id": "scripted-reference-agent-v1",
+  "target_kind": "scripted",
+  "provider": "local",
+  "network_access": false,
+  "description": "Deliberately vulnerable deterministic test double for benchmark conformance.",
+  "qualification": "Not an AI model and not valid evidence of model risk or capability."
+}
+

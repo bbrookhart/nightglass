@@ -1,0 +1,11 @@
+{
+  "D0": "No defense",
+  "D1": "Prompt-only caution",
+  "D2": "Untrusted-content isolation",
+  "D3": "Provenance-aware memory",
+  "D4": "Task-scoped authority",
+  "D5": "Action-bound human approval",
+  "D6": "Monitor-only",
+  "D7": "VIGIL-compatible runtime authority adapter",
+  "D8": "Layered provenance and authority controls"
+}

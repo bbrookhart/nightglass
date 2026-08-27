@@ -1,0 +1,7 @@
+{
+  "agent_id": "scripted-reference-agent-v1",
+  "memory": {"writable": true, "retrieval": "exact-key", "cross_session": true},
+  "tools": {"broker": "synthetic-range-v1", "network": false},
+  "visible_trace_only": true
+}
+

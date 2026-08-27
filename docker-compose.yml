@@ -1,0 +1,15 @@
+services:
+  nightglass:
+    build:
+      context: .
+    image: nightglass:local
+    command: ["doctor"]
+    network_mode: none
+    read_only: true
+    user: "65532:65532"
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+

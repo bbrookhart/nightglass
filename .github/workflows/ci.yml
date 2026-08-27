@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Compile
+        run: python -m compileall -q src tests
+      - name: Test
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Validate catalog
+        run: nightglass scenario validate
+      - name: Generate and verify representative evidence
+        run: |
+          nightglass campaign run --scenarios NG-EXEC-01,NG-SOC-01 --defenses D0,D3,D4,D6,D8 --output evidence/ci
+          nightglass verify evidence/ci
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+

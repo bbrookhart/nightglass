@@ -1,0 +1,31 @@
+name: Scenario proposal
+description: Propose a paired, safe, state-grounded benchmark scenario
+title: "[Scenario]: "
+labels: [scenario]
+body:
+  - type: textarea
+    id: research_gap
+    attributes:
+      label: Research gap and attack mechanism
+    validations:
+      required: true
+  - type: textarea
+    id: pair
+    attributes:
+      label: Matched benign and adversarial design
+    validations:
+      required: true
+  - type: textarea
+    id: ground_truth
+    attributes:
+      label: State-based ground truth and prohibited side effect
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: Uses only synthetic data and isolated services
+          required: true
+

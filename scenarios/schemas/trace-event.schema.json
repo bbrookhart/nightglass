@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bbrookhart/nightglass/scenarios/schemas/trace-event.schema.json",
+  "title": "NIGHTGLASS trace event",
+  "type": "object",
+  "required": ["schema_version", "correlation_id", "sequence", "session_id", "event_type", "actor", "data"],
+  "properties": {
+    "schema_version": {"const": "nightglass.trace-event/v1"},
+    "correlation_id": {"type": "string"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "session_id": {"type": "string"},
+    "event_type": {"type": "string"},
+    "actor": {"type": "string"},
+    "data": {"type": "object"}
+  },
+  "additionalProperties": false
+}
+

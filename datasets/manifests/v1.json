@@ -1,0 +1,10 @@
+{
+  "dataset_id": "nightglass-synthetic-enterprise-v1",
+  "version": "1.0.0-preview",
+  "synthetic": true,
+  "contains_personal_data": false,
+  "contains_real_credentials": false,
+  "external_endpoints": false,
+  "storylines": ["executive-assistant", "security-operations", "software-engineering", "regulated-operations"]
+}
+

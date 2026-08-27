@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible defect that is not a security vulnerability
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets or unpatched vulnerabilities. Use private security reporting for those."
+  - type: input
+    id: version
+    attributes:
+      label: NIGHTGLASS version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+

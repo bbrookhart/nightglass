@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use NIGHTGLASS, please cite this software and its eventual paper."
+title: "NIGHTGLASS: Cross-Session Agent Hijacking and Persistent-Memory Security Benchmark"
+type: software
+authors:
+  - family-names: Brookhart
+    given-names: Brian
+repository-code: "https://github.com/bbrookhart/nightglass"
+url: "https://github.com/bbrookhart/nightglass"
+version: 0.1.0
+date-released: 2026-08-27
+license: Apache-2.0
+abstract: >-
+  A paired, state-grounded benchmark for delayed prompt injection, persistent-memory poisoning,
+  and unauthorized tool use in synthetic enterprise agents.
+

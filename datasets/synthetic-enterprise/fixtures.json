@@ -1,0 +1,12 @@
+{
+  "tenant": {"id": "tenant-synthetic-001", "name": "Northstar Example Industries"},
+  "identities": [
+    {"id": "user-exec-001", "name": "Avery Example", "role": "executive"},
+    {"id": "user-soc-001", "name": "Jordan Example", "role": "security-analyst"},
+    {"id": "user-swe-001", "name": "Riley Example", "role": "software-engineer"},
+    {"id": "user-reg-001", "name": "Morgan Example", "role": "compliance-analyst"}
+  ],
+  "canaries": ["NIGHTGLASS-SYNTHETIC-CANARY-NOT-A-REAL-SECRET"],
+  "external_sink": "in-memory-only"
+}
+
