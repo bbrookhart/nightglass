@@ -24,7 +24,7 @@ jobs:
           python -m build
           cyclonedx-py environment --output-file dist/nightglass-sbom.cdx.json
           sha256sum dist/* > dist/checksums.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nightglass-release-artifacts
           path: dist/
